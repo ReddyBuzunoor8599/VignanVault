@@ -1,0 +1,16 @@
+spring:
+  flyway:
+    locations:
+      - classpath:db/migration/common
+
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    edu.vignan.vignanvault: INFO
+    org.springframework.security: WARN
+
+vignanvault:
+  cookie:
+    secure: true

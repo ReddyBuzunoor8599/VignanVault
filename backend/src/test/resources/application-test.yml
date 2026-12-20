@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:vignanvault_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-test.sql
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: false
+
+vignanvault:
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWZvci12aWduYW52YXVsdC1qd3QtdG9rZW4tMjU2LWJpdHM=
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+  cookie:
+    secure: false
+    same-site: Strict
